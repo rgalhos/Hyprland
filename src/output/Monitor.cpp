@@ -1600,6 +1600,10 @@ void CMonitor::setSpecialWorkspace(const PHLWORKSPACE& pWorkspace, eWorkspaceCha
                 w->layoutTarget()->setPositionGlobal(CBox{pos, w->layoutTarget()->position().size()});
             }
         }
+
+        // move pinned windows
+        if (w->m_monitor == m_self && (w->m_state & WINDOW_STATE_PINNED))
+            w->layoutTarget()->assignToSpace(pWorkspace->space());
     }
 
     g_layoutManager->recalculateMonitor(m_self.lock(), Layout::CLayoutManager::RECALCULATE_MONITOR_REASON_TOGGLE_SPECIAL_WORKSPACE);

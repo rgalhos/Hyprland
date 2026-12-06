@@ -163,7 +163,7 @@ void CFocusState::rawWindowFocus(PHLWINDOW pWindow, eFocusReason reason, SP<CWLS
         return;
 
     if (pWindow->m_state & Desktop::View::WINDOW_STATE_PINNED)
-        pWindow->m_workspace = m_focusMonitor->m_activeWorkspace;
+        pWindow->m_workspace = m_focusMonitor->getCurrentWorkspace();
 
     const auto PMONITOR = pWindow->m_monitor.lock();
 
